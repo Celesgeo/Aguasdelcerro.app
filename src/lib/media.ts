@@ -37,8 +37,8 @@ const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
 const VIDEO_EXT = new Set(['.mp4', '.webm', '.mov']);
 
 /** Video principal del hero (optimizado para web). */
-export const HERO_VIDEO = '/videos/aguas-del-cerro-reel.mp4';
-export const HERO_VIDEO_POSTER = '/images/aguas-del-cerro-reel-poster.jpg';
+export const HERO_VIDEO = '/videos/aguas-del-cerro-portada.mp4';
+export const HERO_VIDEO_POSTER = '/images/aguas-del-cerro-portada-poster.jpg';
 
 const IMAGE_DIRS = [
   { dir: 'real', urlPrefix: '/images/real' },
