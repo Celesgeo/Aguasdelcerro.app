@@ -67,7 +67,9 @@ export default function VisitorShiftBooking() {
   const [bounds, setBounds] = useState({ minDate: '', maxDate: '' });
   const [shifts, setShifts] = useState<PublicShift[]>([]);
   const [selected, setSelected] = useState<VisitorShiftId | null>(null);
-  const [quantity, setQuantity] = useState(1);
+  // Se guarda el texto tal cual se escribe para poder borrar el campo y cargar otro número.
+  const [quantityText, setQuantityText] = useState('1');
+  const quantity = Math.min(VISITOR_SHIFT_MAX_PER_PURCHASE, Math.max(1, Number(quantityText) || 1));
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -283,15 +285,15 @@ export default function VisitorShiftBooking() {
               <Tx k="pages.reservations.quantityLabel" />
             </span>
             <input
-              type="number"
-              min={1}
-              max={VISITOR_SHIFT_MAX_PER_PURCHASE}
-              value={quantity}
-              onChange={(event) => {
-                const next = Math.floor(Number(event.target.value));
-                if (!Number.isFinite(next)) return;
-                setQuantity(Math.min(VISITOR_SHIFT_MAX_PER_PURCHASE, Math.max(1, next)));
-              }}
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete="off"
+              maxLength={2}
+              value={quantityText}
+              onFocus={(event) => event.target.select()}
+              onChange={(event) => setQuantityText(event.target.value.replace(/\D/g, ''))}
+              onBlur={() => setQuantityText(String(quantity))}
               className={inputClass}
             />
             <span className="mt-2 block text-xs font-body text-brand-dark/50">
