@@ -280,26 +280,48 @@ export default function VisitorShiftBooking() {
             </div>
           </fieldset>
 
-          <label className="block">
-            <span className={labelClass}>
+          <div>
+            <label htmlFor="reserva-personas" className={labelClass}>
               <Tx k="pages.reservations.quantityLabel" />
-            </span>
-            <input
-              type="text"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              autoComplete="off"
-              maxLength={2}
-              value={quantityText}
-              onFocus={(event) => event.target.select()}
-              onChange={(event) => setQuantityText(event.target.value.replace(/\D/g, ''))}
-              onBlur={() => setQuantityText(String(quantity))}
-              className={inputClass}
-            />
+            </label>
+            {/* Botones − / + para que en el celular sea fácil elegir varias personas sin escribir. */}
+            <div className="flex items-stretch gap-2">
+              <button
+                type="button"
+                aria-label={t('pages.reservations.quantityLess')}
+                disabled={quantity <= 1}
+                onClick={() => setQuantityText(String(Math.max(1, quantity - 1)))}
+                className="w-14 shrink-0 border border-brand-brown/15 bg-white text-2xl text-brand-brown transition-colors hover:border-brand-gold disabled:opacity-35"
+              >
+                −
+              </button>
+              <input
+                id="reserva-personas"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                autoComplete="off"
+                maxLength={2}
+                value={quantityText}
+                onFocus={(event) => event.target.select()}
+                onChange={(event) => setQuantityText(event.target.value.replace(/\D/g, ''))}
+                onBlur={() => setQuantityText(String(quantity))}
+                className={`${inputClass} text-center text-lg`}
+              />
+              <button
+                type="button"
+                aria-label={t('pages.reservations.quantityMore')}
+                disabled={quantity >= VISITOR_SHIFT_MAX_PER_PURCHASE}
+                onClick={() => setQuantityText(String(Math.min(VISITOR_SHIFT_MAX_PER_PURCHASE, quantity + 1)))}
+                className="w-14 shrink-0 border border-brand-brown/15 bg-white text-2xl text-brand-brown transition-colors hover:border-brand-gold disabled:opacity-35"
+              >
+                +
+              </button>
+            </div>
             <span className="mt-2 block text-xs font-body text-brand-dark/50">
               <Tx k="pages.reservations.quantityHint" />
             </span>
-          </label>
+          </div>
 
           <fieldset className="space-y-4 border-t border-brand-brown/10 pt-6">
             <legend className="mb-1 font-display text-2xl text-brand-brown">

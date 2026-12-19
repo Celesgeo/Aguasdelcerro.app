@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import AdminShell from '@/components/admin/AdminShell';
 import type { CancellationRequestRow } from '@/lib/cancellation-requests';
 import type { Reservation, ShiftAvailability } from '@/lib/reservations';
-import { shiftLabel, type VisitorShiftId } from '@/lib/visitor-shifts';
+import { VISITOR_SHIFT_CAPACITY, shiftLabel, type VisitorShiftId } from '@/lib/visitor-shifts';
 
 const SHIFT_NAME = (id: VisitorShiftId) => shiftLabel(id);
 
@@ -108,7 +108,7 @@ export default function AdminShifts() {
   return (
     <AdminShell title="Turnos">
       <p className="mb-8 max-w-2xl text-sm leading-relaxed text-brand-dark/70 font-body">
-        Cada turno admite 200 personas. El lugar queda guardado 30 minutos mientras la persona paga en Mercado
+        Cada turno admite {VISITOR_SHIFT_CAPACITY} personas (cupo limitado). El lugar queda guardado 30 minutos mientras la persona paga en Mercado
         Pago y se confirma solo cuando el pago se aprueba. Si el pago se rechaza o no se completa, el lugar se libera
         solo.
       </p>

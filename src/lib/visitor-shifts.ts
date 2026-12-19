@@ -1,4 +1,5 @@
-export const VISITOR_SHIFT_CAPACITY = 200;
+/** Cupo máximo de personas por turno (online + presenciales). */
+export const VISITOR_SHIFT_CAPACITY = 40;
 export const VISITOR_SHIFT_MAX_PER_PURCHASE = 20;
 export const VISITOR_SHIFT_HORIZON_DAYS = 90;
 
